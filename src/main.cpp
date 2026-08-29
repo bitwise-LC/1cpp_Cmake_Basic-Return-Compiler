@@ -18,13 +18,18 @@ struct Token
     std::optional<std::string> value {};
 };
 
+
+
 // tokenize a string into a series of tokens
 std::vector<Token> tokenize(const std::string& str)
 {
+    // creates struct
     std::vector<Token> tokens;
 
+    // creates buffer
     std::string buf;
-
+    
+    // itirates through contents
     for (int i = 0; i < str.size(); i++)
     {
         char c = str[i];
@@ -32,6 +37,7 @@ std::vector<Token> tokenize(const std::string& str)
         {
             buf.push_back(c);
             i++;
+
             while (std::isalnum(str.at(i)))
             {
                 buf.push_back(str.at(i));
@@ -89,6 +95,7 @@ std::string tokens_to_asm(const std::vector<Token>& tokens)
     std::stringstream output;
     output << "global _start\n_start:\n";
 
+    // itirates through token struct
     for (int i = 0; i < tokens.size(); i++)
     {
         const Token& token = tokens.at(i);
